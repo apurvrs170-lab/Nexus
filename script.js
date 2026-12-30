@@ -43,82 +43,307 @@ document.querySelectorAll(".nav-link").forEach(link => {
   });
 });
 
-// THREE.JS 3D ORB
+
+// =====================================
+// NEXUS ADVANCED THREE.JS EXPERIENCE
+// =====================================
 
 const container = document.getElementById("orb");
 
-const scene = new THREE.Scene();
+if (container && window.THREE) {
 
-const camera = new THREE.PerspectiveCamera(
-  45,
-  container.clientWidth / container.clientHeight,
-  0.1,
-  100
-);
+  const scene = new THREE.Scene();
 
-camera.position.z = 5;
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    100
+  );
 
-const renderer = new THREE.WebGLRenderer({
-  alpha: true,
-  antialias: true
-});
+  camera.position.z = 5;
 
-renderer.setSize(
-  container.clientWidth,
-  container.clientHeight
-);
+  const renderer = new THREE.WebGLRenderer({
+    alpha: true,
+    antialias: true
+  });
 
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio, 2)
-);
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
 
-container.appendChild(renderer.domElement);
+  renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+  );
 
-const geometry = new THREE.IcosahedronGeometry(1.2, 4);
+  renderer.outputEncoding = THREE.sRGBEncoding;
 
-const material = new THREE.MeshStandardMaterial({
-  color: 0x9165ff,
-  wireframe: true,
-  emissive: 0x4520aa,
-  emissiveIntensity: 1.5
-});
+  container.appendChild(renderer.domElement);
 
-const orb = new THREE.Mesh(geometry, material);
+  // MAIN ENERGY SPHERE
 
-scene.add(orb);
+  const orbGroup = new THREE.Group();
+  scene.add(orbGroup);
 
-const light = new THREE.PointLight(0x42d9ff, 3, 10);
-light.position.set(2, 2, 3);
+  const coreGeometry = new THREE.IcosahedronGeometry(1, 4);
 
-scene.add(light);
+  const coreMaterial = new THREE.MeshStandardMaterial({
+    color: 0x8255ff,
+    emissive: 0x4515bb,
+    emissiveIntensity: 1.5,
+    metalness: 0.8,
+    roughness: 0.2,
+    wireframe: true
+  });
 
-const ambient = new THREE.AmbientLight(0xffffff, 1);
-scene.add(ambient);
+  const core = new THREE.Mesh(
+    coreGeometry,
+    coreMaterial
+  );
 
-// Animation loop
+  orbGroup.add(core);
 
-function animate() {
-  requestAnimationFrame(animate);
+  // INNER ENERGY CORE
 
-  orb.rotation.x += 0.002;
-  orb.rotation.y += 0.005;
+  const innerGeometry = new THREE.IcosahedronGeometry(
+    0.65, 3
+  );
 
-  renderer.render(scene, camera);
+  const innerMaterial = new THREE.MeshBasicMaterial({
+    color: 0x42d9ff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.5
+  });
+
+  const innerOrb = new THREE.Mesh(
+    innerGeometry,
+    innerMaterial
+  );
+
+  orbGroup.add(innerOrb);
+
+  // OUTER WIREFRAME SHELL
+
+  const outerGeometry = new THREE.IcosahedronGeometry(
+    1.35, 2
+  );
+
+  const outerMaterial = new THREE.MeshBasicMaterial({
+    color: 0x42d9ff,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.2
+  });
+
+  const outerOrb = new THREE.Mesh(
+    outerGeometry,
+    outerMaterial
+  );
+
+  orbGroup.add(outerOrb);
+
+  // ORBITING RINGS
+
+  const rings = [];
+
+  for (let i = 0; i < 3; i++) {
+
+    const ringGeometry = new THREE.TorusGeometry(
+      1.65 + i * 0.12,
+      0.008,
+      8,
+      120
+    );
+
+    const ringMaterial = new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0x9165ff : 0x42d9ff,
+      transparent: true,
+      opacity: 0.55
+    });
+
+    const ring = new THREE.Mesh(
+      ringGeometry,
+      ringMaterial
+    );
+
+    ring.rotation.x = Math.PI / 2 + i * 0.65;
+    ring.rotation.y = i * 0.8;
+
+    orbGroup.add(ring);
+    rings.push(ring);
+  }
+
+  // FLOATING PARTICLES
+
+  const particleCount = 900;
+
+  const positions = new Float32Array(
+    particleCount * 3
+  );
+
+  for (let i = 0; i < particleCount; i++) {
+
+    const radius = 1.7 + Math.random() * 1.5;
+
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(
+      2 * Math.random() - 1
+    );
+
+    positions[i * 3] =
+      radius * Math.sin(phi) * Math.cos(theta);
+
+    positions[i * 3 + 1] =
+      radius * Math.sin(phi) * Math.sin(theta);
+
+    positions[i * 3 + 2] =
+      radius * Math.cos(phi);
+  }
+
+  const particleGeometry = new THREE.BufferGeometry();
+
+  particleGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(positions, 3)
+  );
+
+  const particleMaterial = new THREE.PointsMaterial({
+    color: 0x8c83ff,
+    size: 0.025,
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending
+  });
+
+  const particles = new THREE.Points(
+    particleGeometry,
+    particleMaterial
+  );
+
+  scene.add(particles);
+
+  // LIGHTING
+
+  const purpleLight = new THREE.PointLight(
+    0x9165ff, 4, 10
+  );
+
+  purpleLight.position.set(2, 2, 3);
+  scene.add(purpleLight);
+
+  const cyanLight = new THREE.PointLight(
+    0x42d9ff, 3, 10
+  );
+
+  cyanLight.position.set(-3, -2, 2);
+  scene.add(cyanLight);
+
+  scene.add(
+    new THREE.AmbientLight(0xffffff, 0.8)
+  );
+
+  // MOUSE INTERACTION
+
+  let mouseX = 0;
+  let mouseY = 0;
+
+  let targetX = 0;
+  let targetY = 0;
+
+  container.addEventListener("pointermove", (e) => {
+
+    const rect = container.getBoundingClientRect();
+
+    targetX =
+      ((e.clientX - rect.left) / rect.width - 0.5) * 1.2;
+
+    targetY =
+      ((e.clientY - rect.top) / rect.height - 0.5) * 1.2;
+
+  });
+
+  container.addEventListener("pointerleave", () => {
+    targetX = 0;
+    targetY = 0;
+  });
+
+  // ANIMATION
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+
+    requestAnimationFrame(animate);
+
+    const time = clock.getElapsedTime();
+
+    mouseX += (targetX - mouseX) * 0.04;
+    mouseY += (targetY - mouseY) * 0.04;
+
+    orbGroup.rotation.y += 0.003;
+    orbGroup.rotation.x += 0.0015;
+
+    orbGroup.rotation.y += mouseX * 0.002;
+    orbGroup.rotation.x += mouseY * 0.002;
+
+    innerOrb.rotation.y = -time * 0.15;
+    innerOrb.rotation.x = time * 0.1;
+
+    outerOrb.rotation.y = time * 0.08;
+    outerOrb.rotation.x = -time * 0.05;
+
+    rings.forEach((ring, i) => {
+      ring.rotation.z += 0.002 * (i + 1);
+    });
+
+    particles.rotation.y = time * 0.025;
+    particles.rotation.x = time * 0.015;
+
+    const pulse = 1 + Math.sin(time * 2) * 0.025;
+    orbGroup.scale.setScalar(pulse);
+
+    renderer.render(scene, camera);
+  }
+
+  // ENTRANCE ANIMATION
+
+  if (window.gsap) {
+    gsap.from(orbGroup.scale, {
+      x: 0,
+      y: 0,
+      z: 0,
+      duration: 1.8,
+      ease: "elastic.out(1, 0.5)",
+      delay: 0.5
+    });
+  }
+
+  animate();
+
+  // RESPONSIVE RESIZING
+
+  const resizeObserver = new ResizeObserver(() => {
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    if (!width || !height) return;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 2)
+    );
+  });
+
+  resizeObserver.observe(container);
 }
 
-animate();
-
-// RESIZE 3D CANVAS
-
-window.addEventListener("resize", () => {
-  const width = container.clientWidth;
-  const height = container.clientHeight;
-
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width, height);
-});
 
 // CUSTOM CURSOR EFFECT
 
