@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS | Future Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-logo">NEXUS<span>.</span></div>
+    <div class="loader-line"></div>
+    <p>INITIALIZING EXPERIENCE...</p>
+  </div>
+
+  <div class="background-glow"></div>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        NEXUS<span>.</span>
+      </div>
+
+      <div class="menu-label">MENU</div>
+
+      <nav>
+        <a href="#" class="nav-link active">
+          <i data-lucide="layout-dashboard"></i>
+          Overview
+        </a>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="chart-no-axes-combined"></i>
+          Analytics
+        </a>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="wallet"></i>
+          Transactions
+        </a>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="users"></i>
+          Customers
+        </a>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="settings"></i>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Admin User</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header class="topbar">
+
+        <div>
+          <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+          <h1>Dashboard</h1>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn">
+            <i data-lucide="sun-moon"></i>
+          </button>
+
+          <button class="icon-btn">
+            <i data-lucide="bell"></i>
+          </button>
+
+          <button class="add-btn">
+            + New Project
+          </button>
+        </div>
+
+      </header>
+
+      <!-- WELCOME -->
+      <section class="welcome glass">
+
+        <div class="welcome-content">
+          <span class="tag">✦ YOUR DIGITAL SPACE</span>
+
+          <h2>Welcome back,<br>
+            <span>Explorer.</span>
+          </h2>
+
+          <p>
+            Your workspace is looking great.
+            Here's what's happening today.
+          </p>
+
+          <button class="explore-btn">
+            Explore Analytics ↗
+          </button>
+        </div>
+
+        <div class="orb-container" id="orb"></div>
+
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="stats">
+
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Total Revenue</span>
+            <i data-lucide="wallet"></i>
+          </div>
+          <h2>₹2,45,890</h2>
+          <p class="positive">↗ 12.8% this month</p>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Total Users</span>
+            <i data-lucide="users"></i>
+          </div>
+          <h2>12,840</h2>
+          <p class="positive">↗ 8.2% this month</p>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Active Projects</span>
+            <i data-lucide="layers"></i>
+          </div>
+          <h2>248</h2>
+          <p class="positive">↗ 5.4% this month</p>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-top">
+            <span>Conversion Rate</span>
+            <i data-lucide="activity"></i>
+          </div>
+          <h2>6.84%</h2>
+          <p class="positive">↗ 2.1% this month</p>
+        </div>
+
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="analytics-grid">
+
+        <div class="chart-card glass">
+
+          <div class="section-header">
+            <div>
+              <h3>Revenue Overview</h3>
+              <p>Performance over time</p>
+            </div>
+
+            <select id="period">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+            </select>
+          </div>
+
+          <div class="chart">
+            <div class="chart-bars">
+              <div style="height:35%"></div>
+              <div style="height:55%"></div>
+              <div style="height:45%"></div>
+              <div style="height:75%"></div>
+              <div style="height:60%"></div>
+              <div style="height:90%"></div>
+              <div style="height:70%"></div>
+              <div style="height:100%"></div>
+            </div>
+
+            <div class="chart-labels">
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+              <span>Today</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="activity-card glass">
+
+          <div class="section-header">
+            <div>
+              <h3>Recent Activity</h3>
+              <p>Latest updates</p>
+            </div>
+            <i data-lucide="more-horizontal"></i>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon purple">↗</div>
+            <div>
+              <strong>New transaction</strong>
+              <small>Payment received · ₹4,500</small>
+            </div>
+            <span>2m</span>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon blue">✦</div>
+            <div>
+              <strong>New customer</strong>
+              <small>Someone joined your platform</small>
+            </div>
+            <span>15m</span>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon green">✓</div>
+            <div>
+              <strong>Project completed</strong>
+              <small>Website redesign completed</small>
+            </div>
+            <span>1h</span>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon orange">★</div>
+            <div>
+              <strong>New review</strong>
+              <small>You received a 5-star review</small>
+            </div>
+            <span>3h</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer>
+        © 2026 NEXUS. Designed for the future.
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
